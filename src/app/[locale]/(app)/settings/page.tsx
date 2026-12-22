@@ -9,10 +9,10 @@ import { DeleteAccountButton } from './DeleteAccountButton';
 import { updateProfileAction } from './actions';
 
 type SettingsPageProps = {
-  searchParams?: {
+  searchParams?: Promise<{
     error?: string;
     success?: string;
-  };
+  }>;
 };
 
 export const dynamic = 'force-dynamic';
@@ -39,6 +39,7 @@ function trimTrailingDot(value: string) {
 }
 
 export default async function SettingsPage({ searchParams }: SettingsPageProps) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const [t, tCommon, locale] = await Promise.all([
     getTranslations('settings'),
     getTranslations('common'),
@@ -102,15 +103,15 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
         </p>
       </header>
 
-      {searchParams?.error ? (
+      {resolvedSearchParams?.error ? (
         <p className='message-error'>
-          {searchParams.error}
+          {resolvedSearchParams.error}
         </p>
       ) : null}
 
-      {searchParams?.success ? (
+      {resolvedSearchParams?.success ? (
         <p className='message-success'>
-          {searchParams.success}
+          {resolvedSearchParams.success}
         </p>
       ) : null}
 

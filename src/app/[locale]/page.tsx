@@ -13,9 +13,9 @@ import { createServerSupabaseClient } from '@/lib/supabase/server';
 type AppLocale = (typeof routing.locales)[number];
 
 type HomePageProps = {
-  params: {
+  params: Promise<{
     locale: string;
-  };
+  }>;
 };
 
 function resolveLocale(locale: string): AppLocale {
@@ -25,8 +25,9 @@ function resolveLocale(locale: string): AppLocale {
 }
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: HomePageProps): Promise<Metadata> {
+  const { locale } = await params;
   const resolvedLocale = resolveLocale(locale);
   const t = await getTranslations({
     locale: resolvedLocale,

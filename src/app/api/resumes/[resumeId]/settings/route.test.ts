@@ -94,9 +94,9 @@ describe('POST /api/resumes/[resumeId]/settings', () => {
         }),
       }) as NextRequest,
       {
-        params: {
+        params: Promise.resolve({
           resumeId: '550e8400-e29b-41d4-a716-446655440000',
-        },
+        }),
       }
     );
 
@@ -129,9 +129,9 @@ describe('POST /api/resumes/[resumeId]/settings', () => {
         }),
       }) as NextRequest,
       {
-        params: {
+        params: Promise.resolve({
           resumeId: '550e8400-e29b-41d4-a716-446655440000',
-        },
+        }),
       }
     );
 
@@ -168,9 +168,9 @@ describe('POST /api/resumes/[resumeId]/settings', () => {
         body: JSON.stringify(validBody()),
       }) as NextRequest,
       {
-        params: {
+        params: Promise.resolve({
           resumeId: '550e8400-e29b-41d4-a716-446655440000',
-        },
+        }),
       }
     );
 
@@ -203,9 +203,9 @@ describe('POST /api/resumes/[resumeId]/settings', () => {
         }),
       }) as NextRequest,
       {
-        params: {
+        params: Promise.resolve({
           resumeId: '550e8400-e29b-41d4-a716-446655440000',
-        },
+        }),
       }
     );
 

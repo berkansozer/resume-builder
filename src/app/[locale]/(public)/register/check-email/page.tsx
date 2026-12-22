@@ -1,17 +1,20 @@
 import { Link } from '@/i18n/navigation';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { verifyEmailCodeAction } from './actions';
 
 type CheckEmailPageProps = {
-  searchParams?: {
+  searchParams?: Promise<{
     email?: string;
     error?: string;
-  };
+  }>;
 };
 
-export default function CheckEmailPage({ searchParams }: CheckEmailPageProps) {
-  const email = searchParams?.email ?? '';
-  const t = useTranslations('auth.checkEmail');
+export default async function CheckEmailPage({ searchParams }: CheckEmailPageProps) {
+  const [t, resolvedSearchParams] = await Promise.all([
+    getTranslations('auth.checkEmail'),
+    searchParams ?? Promise.resolve(undefined),
+  ]);
+  const email = resolvedSearchParams?.email ?? '';
 
   return (
     <section>
@@ -25,9 +28,9 @@ export default function CheckEmailPage({ searchParams }: CheckEmailPageProps) {
         {t('descriptionFallback')}
       </p>
 
-      {searchParams?.error ? (
+      {resolvedSearchParams?.error ? (
         <p className='message-error mt-4'>
-          {searchParams.error}
+          {resolvedSearchParams.error}
         </p>
       ) : null}
 

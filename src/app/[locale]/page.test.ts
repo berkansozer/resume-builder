@@ -40,9 +40,9 @@ describe('landing metadata', () => {
 
     const { generateMetadata } = await import('./page');
     const metadata = await generateMetadata({
-      params: {
+      params: Promise.resolve({
         locale: 'tr',
-      },
+      }),
     });
 
     expect(metadata.title).toBe(translations.title);
@@ -60,9 +60,9 @@ describe('landing metadata', () => {
 
     const { generateMetadata } = await import('./page');
     const metadata = await generateMetadata({
-      params: {
+      params: Promise.resolve({
         locale: 'en',
-      },
+      }),
     });
 
     expect(metadata.title).toBe(translations.title);

@@ -75,9 +75,9 @@ describe('GET /api/resumes/[resumeId]/export', () => {
     });
 
     const response = await GET(new Request('http://localhost'), {
-      params: {
+      params: Promise.resolve({
         resumeId: '550e8400-e29b-41d4-a716-446655440000',
-      },
+      }),
     });
 
     expect(response.status).toBe(401);
@@ -108,9 +108,9 @@ describe('GET /api/resumes/[resumeId]/export', () => {
     });
 
     const response = await GET(new Request('http://localhost'), {
-      params: {
+      params: Promise.resolve({
         resumeId: '550e8400-e29b-41d4-a716-446655440000',
-      },
+      }),
     });
 
     expect(response.status).toBe(429);
@@ -162,9 +162,9 @@ describe('GET /api/resumes/[resumeId]/export', () => {
     mockCreateResumePdf.mockResolvedValue(new Uint8Array(Buffer.from('%PDF-1.7')));
 
     const response = await GET(new Request('http://localhost'), {
-      params: {
+      params: Promise.resolve({
         resumeId: '550e8400-e29b-41d4-a716-446655440000',
-      },
+      }),
     });
 
     const bytes = Buffer.from(await response.arrayBuffer());

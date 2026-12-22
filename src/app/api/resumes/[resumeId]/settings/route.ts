@@ -26,9 +26,9 @@ const settingsSchema = z.object({
 });
 
 type RouteContext = {
-  params: {
+  params: Promise<{
     resumeId: string;
-  };
+  }>;
 };
 
 export async function POST(request: NextRequest, context: RouteContext) {
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
     );
   }
 
-  const parsedParams = paramsSchema.safeParse(context.params);
+  const parsedParams = paramsSchema.safeParse(await context.params);
   if (!parsedParams.success) {
     return NextResponse.json(
       {

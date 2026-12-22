@@ -13,9 +13,9 @@ const paramsSchema = z.object({
 });
 
 type ResumeEditorPageProps = {
-  params: {
+  params: Promise<{
     resumeId: string;
-  };
+  }>;
 };
 
 export const dynamic = 'force-dynamic';
@@ -56,7 +56,8 @@ export default async function ResumeEditorPage({ params }: ResumeEditorPageProps
     return null;
   }
 
-  const parsedParams = paramsSchema.safeParse(params);
+  const resolvedParams = await params;
+  const parsedParams = paramsSchema.safeParse(resolvedParams);
   if (!parsedParams.success) {
     redirect(
       {

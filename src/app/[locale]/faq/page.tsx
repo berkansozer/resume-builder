@@ -6,9 +6,9 @@ import { routing } from '@/i18n/routing';
 type AppLocale = (typeof routing.locales)[number];
 
 type FaqPageProps = {
-  params: {
+  params: Promise<{
     locale: string;
-  };
+  }>;
 };
 
 const faqKeys = [
@@ -33,8 +33,9 @@ function resolveLocale(locale: string): AppLocale {
 }
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: FaqPageProps): Promise<Metadata> {
+  const { locale } = await params;
   const resolvedLocale = resolveLocale(locale);
   const t = await getTranslations({
     locale: resolvedLocale,

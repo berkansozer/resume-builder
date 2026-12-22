@@ -1,15 +1,18 @@
 import { Link } from '@/i18n/navigation';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { loginAction } from './actions';
 
 type LoginPageProps = {
-  searchParams?: {
+  searchParams?: Promise<{
     error?: string;
-  };
+  }>;
 };
 
-export default function LoginPage({ searchParams }: LoginPageProps) {
-  const t = useTranslations('auth.login');
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const [t, resolvedSearchParams] = await Promise.all([
+    getTranslations('auth.login'),
+    searchParams ?? Promise.resolve(undefined),
+  ]);
 
   return (
     <section>
@@ -18,9 +21,9 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
         {t('description')}
       </p>
 
-      {searchParams?.error ? (
+      {resolvedSearchParams?.error ? (
         <p className='message-error mt-4'>
-          {searchParams.error}
+          {resolvedSearchParams.error}
         </p>
       ) : null}
 

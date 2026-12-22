@@ -8,9 +8,9 @@ type AppLocale = (typeof routing.locales)[number];
 
 type LocaleLayoutProps = {
   children: React.ReactNode;
-  params: {
+  params: Promise<{
     locale: string;
-  };
+  }>;
 };
 
 function isValidLocale(locale: string): locale is AppLocale {
@@ -18,8 +18,9 @@ function isValidLocale(locale: string): locale is AppLocale {
 }
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: Pick<LocaleLayoutProps, 'params'>): Promise<Metadata> {
+  const { locale } = await params;
   if (!isValidLocale(locale)) {
     notFound();
   }
@@ -34,8 +35,9 @@ export async function generateMetadata({
 
 export default async function LocaleLayout({
   children,
-  params: { locale },
+  params,
 }: LocaleLayoutProps) {
+  const { locale } = await params;
   if (!isValidLocale(locale)) {
     notFound();
   }

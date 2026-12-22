@@ -1,15 +1,18 @@
 import { Link } from '@/i18n/navigation';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { registerAction } from './actions';
 
 type RegisterPageProps = {
-  searchParams?: {
+  searchParams?: Promise<{
     error?: string;
-  };
+  }>;
 };
 
-export default function RegisterPage({ searchParams }: RegisterPageProps) {
-  const t = useTranslations('auth.register');
+export default async function RegisterPage({ searchParams }: RegisterPageProps) {
+  const [t, resolvedSearchParams] = await Promise.all([
+    getTranslations('auth.register'),
+    searchParams ?? Promise.resolve(undefined),
+  ]);
 
   return (
     <section>
@@ -18,9 +21,9 @@ export default function RegisterPage({ searchParams }: RegisterPageProps) {
         {t('description')}
       </p>
 
-      {searchParams?.error ? (
+      {resolvedSearchParams?.error ? (
         <p className='message-error mt-4'>
-          {searchParams.error}
+          {resolvedSearchParams.error}
         </p>
       ) : null}
 

@@ -6,9 +6,9 @@ import { routing } from '@/i18n/routing';
 type AppLocale = (typeof routing.locales)[number];
 
 type PrivacyPageProps = {
-  params: {
+  params: Promise<{
     locale: string;
-  };
+  }>;
 };
 
 const highlightKeys = ['control', 'security', 'transparency'] as const;
@@ -30,8 +30,9 @@ function resolveLocale(locale: string): AppLocale {
 }
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: PrivacyPageProps): Promise<Metadata> {
+  const { locale } = await params;
   const resolvedLocale = resolveLocale(locale);
   const t = await getTranslations({
     locale: resolvedLocale,

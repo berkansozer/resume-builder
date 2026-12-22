@@ -8,9 +8,9 @@ import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { createDraftResumeAction } from './actions';
 
 type DashboardPageProps = {
-  searchParams?: {
+  searchParams?: Promise<{
     error?: string;
-  };
+  }>;
 };
 
 export const dynamic = 'force-dynamic';
@@ -20,6 +20,7 @@ function trimTrailingDot(value: string) {
 }
 
 export default async function DashboardPage({ searchParams }: DashboardPageProps) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const [t, tCommon, locale] = await Promise.all([
     getTranslations('dashboard'),
     getTranslations('common'),
@@ -73,9 +74,9 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         </p>
       </header>
 
-      {searchParams?.error ? (
+      {resolvedSearchParams?.error ? (
         <p className='message-error'>
-          {searchParams.error}
+          {resolvedSearchParams.error}
         </p>
       ) : null}
 

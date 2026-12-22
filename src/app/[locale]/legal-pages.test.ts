@@ -25,9 +25,9 @@ describe('legal pages metadata', () => {
 
     const { generateMetadata } = await import('./privacy/page');
     const metadata = await generateMetadata({
-      params: {
+      params: Promise.resolve({
         locale: 'en',
-      },
+      }),
     });
 
     expect(metadata.title).toBe(values.title);
@@ -44,9 +44,9 @@ describe('legal pages metadata', () => {
 
     const { generateMetadata } = await import('./terms/page');
     const metadata = await generateMetadata({
-      params: {
+      params: Promise.resolve({
         locale: 'tr',
-      },
+      }),
     });
 
     expect(metadata.title).toBe(values.title);
@@ -63,9 +63,9 @@ describe('legal pages metadata', () => {
 
     const { generateMetadata } = await import('./faq/page');
     const metadata = await generateMetadata({
-      params: {
+      params: Promise.resolve({
         locale: 'en',
-      },
+      }),
     });
 
     expect(metadata.title).toBe(values.title);
